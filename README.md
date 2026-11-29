@@ -38,10 +38,10 @@ GitHub Pages で公開している「自分のサイト・サービス一覧」�
   - 各 Pages URL と Private 由来リンクに対して HTTP チェックを行い、404/エラーを Now:404 に分類（並列判定）。
   - Private リポジトリは Actions の `GITHUB_TOKEN` から参照できないため、`.github/private-links.json` の内容をそのまま描画します。
 - 自動化: `.github/workflows/update-repos.yml`
-  - 毎日 01:00 UTC の schedule と `workflow_dispatch` が設定されています。
+  - 毎日 21:00 UTC（06:00 JST）の schedule と `workflow_dispatch` が設定されています。
   - 実行は `concurrency` で直列化し、push 競合時は rebase して最大3回再試行します。
   - Python 3.12 を固定し、ジョブのタイムアウトを 20 分に設定しています。
-  - GitHub の schedule 遅延により、実実行は概ね 03:30 UTC（12:30 JST）頃になります。
+  - GitHub の schedule 遅延により、実実行は指定時刻より遅れることがあります。
 - 生成の堅牢化:
   - GitHub API はタイムアウト付きで呼び出し、レート制限・5xx・ネットワークエラーを指数バックオフで再試行します。
   - 生成 HTML はプレースホルダ残存・タイトル・カード件数・SIDECAR の存在に加え、外部ツールリンクの件数と

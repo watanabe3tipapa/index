@@ -286,3 +286,10 @@ docs/index.md                     # 廃止（削除）
 - タイポチェック:
   - `uvx codespell` を追跡対象の全テキストファイルに実行し、指摘 0 件。
   - 「GitDiagram」「Gitingest」「Digest」「構成図」「THIS SITE」の表記を目視確認し、揺れなし。
+
+### 定期実行の時刻を 06:00 JST に変更（2026-11-29）
+- ユーザー要望: 「更新時刻を変更したい」→ 希望時刻 **06:00 JST**。
+- `.github/workflows/update-repos.yml` の cron を `0 1 * * *`（10:00 JST）から
+  `0 21 * * *`（21:00 UTC = 翌日 06:00 JST）に変更。
+- README の schedule 説明を 21:00 UTC / 06:00 JST に更新し、遅延の注記を一般化。
+- 注意: GitHub Actions の schedule は混雑時に遅延するため、実実行が 06:00 JST を過ぎることがある。

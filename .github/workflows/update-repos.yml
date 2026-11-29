@@ -2,8 +2,8 @@ name: Update repository index
 
 on:
   schedule:
-    # 毎日 01:00 UTC（日本時間 10:00）
-    - cron: '0 1 * * *'
+    # 毎日 21:00 UTC（日本時間 翌日 06:00）
+    - cron: '0 21 * * *'
   workflow_dispatch:
 
 permissions:
